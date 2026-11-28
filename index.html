@@ -19,6 +19,7 @@
     <nav>
       <a href="#features">Features</a>
       <a href="#privacy">Privacy</a>
+      <a href="#compare">vs Stremio</a>
       <a href="#server">Server</a>
       <a href="#download">Download</a>
       <a class="nav-github" href="https://github.com/NocturaApp/noctura">GitHub</a>
@@ -127,6 +128,63 @@
           <p>One per language, picked for you; more are a click away.</p>
         </div>
       </div>
+    </section>
+
+    <section id="compare" class="compare">
+      <p class="eyebrow">Noctura and Stremio</p>
+      <h2>Same add-ons, more on top</h2>
+      <p class="lead">Noctura reads Stremio add-ons the way Stremio does. Here is what it adds.</p>
+      <div class="table" role="table" aria-label="Noctura compared with Stremio">
+        <div class="tr head" role="row">
+          <span role="columnheader"></span>
+          <span role="columnheader">Noctura</span>
+          <span role="columnheader">Stremio</span>
+        </div>
+        <div class="tr" role="row">
+          <b role="rowheader">Your VPN or proxy</b>
+          <span class="yes" role="cell">Torrents, add-ons, subtitles and images all go through it, with a kill switch*</span>
+          <span role="cell">No setting for it: uses whatever connection the computer has</span>
+        </div>
+        <div class="tr" role="row">
+          <b role="rowheader">Profiles</b>
+          <span class="yes" role="cell">One per person, each with its own history, plus a Kids profile</span>
+          <span role="cell">One library per account</span>
+        </div>
+        <div class="tr" role="row">
+          <b role="rowheader">Recommendations</b>
+          <span class="yes" role="cell">Learned from what you actually watch</span>
+          <span role="cell">The catalogs your add-ons provide</span>
+        </div>
+        <div class="tr" role="row">
+          <b role="rowheader">Picking a source</b>
+          <span class="yes" role="cell">Races the sources and plays the fastest, or you choose</span>
+          <span role="cell">You choose a stream from the list</span>
+        </div>
+        <div class="tr" role="row">
+          <b role="rowheader">Free films</b>
+          <span class="yes" role="cell">Internet Archive built in, with nothing to set up</span>
+          <span role="cell">Through add-ons you install</span>
+        </div>
+        <div class="tr" role="row">
+          <b role="rowheader">Photos</b>
+          <span class="yes" role="cell">A photo gallery, built in</span>
+          <span role="cell">Video only</span>
+        </div>
+        <div class="tr" role="row">
+          <b role="rowheader">The app</b>
+          <span class="yes" role="cell">Native, written in Rust, with no browser inside</span>
+          <span role="cell">A web interface inside a desktop shell</span>
+        </div>
+        <div class="tr" role="row">
+          <b role="rowheader">Source code</b>
+          <span class="yes" role="cell">All of it is open, under GPL-3.0</span>
+          <span role="cell">The apps are open; the streaming server isn't</span>
+        </div>
+      </div>
+      <p class="small">* Tying traffic to a VPN works on macOS and Linux for now; on Windows,
+        use a SOCKS5 proxy. Stremio is ahead on phones, TVs and the web, and syncs your
+        library across them. Noctura is for computers, and Noctura Server brings your
+        library to the other screens at home.</p>
     </section>
 
     <section id="server" class="server">
