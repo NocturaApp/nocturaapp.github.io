@@ -83,12 +83,15 @@
           a fast grid that loads what you see first, and a full-screen viewer you move
           through with the arrow keys.</p>
         <ul>
-          <li>Albums you switch between with one click</li>
-          <li>Pictures kept on disk, so albums open offline</li>
-          <li>Full size on demand, with a preview while it loads</li>
+          <li>Albums you switch between with one click, each with its photo count</li>
+          <li>Who made each album, its rights and its date, under its title</li>
+          <li>Pictures kept on disk, so albums open offline, with a count of how many are ready</li>
+          <li>Full size on demand, with a preview while it loads; the viewer shows its size and resolution</li>
         </ul>
-        <p class="note">Today the gallery opens public-domain albums from Internet
-          Archive. Your own photo libraries come next, through Noctura Server.</p>
+        <p class="note">Today the gallery in the app opens public-domain albums from
+          Internet Archive. Your own photos already have a home in
+          <a href="server.html#photos">Noctura Server</a>: albums, uploads and share
+          links, in its web page. In the app, they come next.</p>
       </div>
       <figure class="window">
         <img src="img/photos.jpg" alt="The photo gallery: albums, a grid of pictures and the album title"></figure>
@@ -124,8 +127,8 @@
         </div>
         <div class="card">
           <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4m2 0h4"/></svg>
-          <h3>Subtitles</h3>
-          <p>One per language, picked for you; more are a click away.</p>
+          <h3>Audio and subtitles</h3>
+          <p>English audio before a dub, one subtitle per language; switch either in the player.</p>
         </div>
       </div>
     </section>
@@ -194,14 +197,24 @@
         <p>Your library on the phone, the TV or another laptop, in any browser. Each person
           signs in with their own account and keeps their own history. It only answers
           inside your home network.</p>
+        <ul>
+          <li>Add movies by dropping files or pasting a magnet</li>
+          <li>Invites, guest links and libraries with an age limit</li>
+          <li>Your movies in Stremio too, from a folder or an S3 bucket</li>
+          <li>Photo albums you can share</li>
+        </ul>
         <p>Turn it on in Settings → Home server, or run it on its own on a computer that
-          stays on.</p>
-        <a class="button" href="https://github.com/NocturaApp/noctura-server">Noctura Server on GitHub</a>
+          stays on, with Docker if you like.</p>
+        <div class="buttons">
+          <a class="button primary" href="server.html">Read the guide</a>
+          <a class="button" href="https://github.com/NocturaApp/noctura-server">On GitHub</a>
+        </div>
       </div>
-      <pre class="terminal"><code><span class="dim">$</span> noctura-server add-user ana   <span class="dim"># asks for a password</span>
-<span class="dim">$</span> noctura-server --port 8787
+      <pre class="terminal"><code><span class="dim">$</span> git clone https://github.com/NocturaApp/noctura-server
+<span class="dim">$</span> cd noctura-server
+<span class="dim">$</span> cargo run --release -- --port 8787
 <span class="dim"># then open</span> <span class="ok">http://&lt;this computer&gt;:8787</span>
-<span class="dim"># on the phone or the TV</span></code></pre>
+<span class="dim"># and make the first account there</span></code></pre>
     </section>
 
     <section id="download" class="download">
@@ -215,6 +228,8 @@
         <a class="platform" href="https://github.com/NocturaApp/noctura/releases/latest/download/noctura-macos-arm64.zip">
           <b>macOS</b><span>Apple silicon</span></a>
       </div>
+      <p class="small">Noctura keeps itself up to date: when a new version is out, one click
+        on Update replaces the app (the macOS app, the Windows folder and the AppImage).</p>
       <p class="small">Looking for the .deb or the tar.gz? They are on the
         <a href="https://github.com/NocturaApp/noctura/releases/latest">release page</a>.</p>
       <p class="small">Or build it yourself: <code>cargo run -p noctura</code>. See the

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noctura Server · Guide</title>
+  <meta name="description" content="How to run Noctura Server: accounts, adding movies, Stremio, S3 buckets, photos and seeding.">
+  <meta property="og:title" content="Noctura Server guide">
+  <meta property="og:description" content="Your Noctura library in every browser at home.">
+  <meta property="og:image" content="https://nocturaapp.github.io/img/social.png">
+  <meta property="og:url" content="https://nocturaapp.github.io/server.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><img src="img/icon.svg" alt="" width="32" height="32">Noctura</a>
+    <nav>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#server">Server</a>
+      <a href="index.html#download">Download</a>
+      <a class="nav-github" href="https://github.com/NocturaApp/noctura-server">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <p class="eyebrow">Guide</p>
+    <h1>Noctura Server</h1>
+    <p class="lead">Your Noctura library in every browser at home: the phone, the TV or
+      another laptop. Each person signs in with their own account and keeps their own
+      history. The web page only answers inside your home network.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#run">Run it</a>
+      <a href="#docker">Docker</a>
+      <a href="#accounts">Accounts</a>
+      <a href="#adding">Adding movies</a>
+      <a href="#watching">Watching</a>
+      <a href="#libraries">Libraries and limits</a>
+      <a href="#stremio">Stremio</a>
+      <a href="#s3">S3 buckets</a>
+      <a href="#photos">Photos</a>
+      <a href="#seeding">Seeding</a>
+    </nav>
+
+    <h2 id="run">Run it</h2>
+    <p>The simplest way is inside the Noctura app: <b>Settings → Home server</b>. To run it
+      on its own, on a computer that stays on, build it from source. There are no
+      ready-made downloads of the server yet.</p>
+    <pre class="terminal"><code><span class="dim">$</span> git clone https://github.com/NocturaApp/noctura-server
+<span class="dim">$</span> cd noctura-server
+<span class="dim">$</span> cargo run --release -- --port 8787</code></pre>
+    <p>Then open <code>http://&lt;this computer's address&gt;:8787</code> on another device.
+      A server with no accounts yet opens with a short setup in the browser: make the
+      administrator account and choose where the movies live, a folder (created if
+      missing) or an S3 bucket (tried before it is saved). Once the first account
+      exists, the setup is gone for good.</p>
+    <p>You can also make accounts from the command line instead. The first account is
+      the administrator.</p>
+    <pre class="terminal"><code><span class="dim">$</span> cargo run --release -- add-user alice          <span class="dim"># asks for a password</span>
+<span class="dim">$</span> cargo run --release -- add-user bob --role editor</code></pre>
+    <table>
+      <tr><th>Option</th><th>What it does</th></tr>
+      <tr><td><code>--port 8787</code></td><td>The port of the web page.</td></tr>
+      <tr><td><code>--data DIR</code></td><td>Where accounts, settings and the library live.</td></tr>
+      <tr><td><code>--cache DIR</code></td><td>Where torrent downloads go.</td></tr>
+      <tr><td><code>--vpn INTERFACE</code></td><td>Sends torrent traffic through your VPN's network interface. Add <code>--kill-switch</code> to stop it when the VPN drops.</td></tr>
+      <tr><td><code>--proxy socks5://…</code></td><td>Sends torrent traffic through your SOCKS5 proxy.</td></tr>
+    </table>
+    <p>Other commands: <code>set-role NAME ROLE</code>, <code>set-password NAME</code>,
+      <code>remove-user NAME</code>, <code>users</code>, and <code>journal</code> (who
+      published, rematched or deleted what, and when).</p>
+    <p class="note">The server doesn't provide a VPN or a proxy. It uses the one you
+      already have.</p>
+
+    <h2 id="docker">Docker (Linux)</h2>
+    <pre class="terminal"><code><span class="dim">$</span> mkdir -p data/server movies
+<span class="dim">$</span> echo 'folder = "/movies"' &gt; data/server/noctura-server.toml
+<span class="dim">$</span> docker compose up -d --build
+<span class="dim">$</span> docker compose run --rm noctura add-user alice</code></pre>
+    <p><code>compose.yaml</code> uses host networking on purpose: the server then sees each
+      device's real address, so the web page still answers only inside the home network.
+      With published ports Docker makes every request look local, so don't add
+      <code>ports:</code>. <code>./data</code> keeps accounts, settings and the library,
+      <code>./cache</code> the torrent downloads and <code>./movies</code> your files. The
+      image includes FFmpeg.</p>
+
+    <h2 id="accounts">Accounts</h2>
+    <p>Each account has one of three roles, checked on every request:</p>
+    <ul>
+      <li><b>Administrator:</b> everything, including the <b>Accounts</b> page.</li>
+      <li><b>Editor:</b> adds, renames and deletes movies and series.</li>
+      <li><b>Member:</b> watches.</li>
+    </ul>
+    <p>On the <b>Accounts</b> page an administrator adds accounts, changes roles, sets new
+      passwords, deletes accounts and reads the journal. They also see how much space the
+      films and photos take, and what is still free on the disk. An administrator can't
+      change their own role or delete themselves, so the server always keeps one.</p>
+    <p>Nobody signs up on their own. An administrator makes an <b>invite link</b> with the
+      role already chosen; the person opens it, picks a name and a password, and is
+      signed in. A link works once, for 7 days, and can be withdrawn before that.</p>
+
+    <h2 id="adding">Adding movies</h2>
+    <p>Editors and administrators get an <b>Add</b> button on the home page:</p>
+    <ul>
+      <li><b>Files:</b> drop movies, or a folder with a whole season, onto the page.</li>
+      <li><b>Links:</b> paste a magnet, a <code>.torrent</code> link or a direct link to a
+        video. From a torrent the server takes the largest video; a season pack brings
+        every episode, each with its own preview. It won't fetch links that lead into
+        the home network.</li>
+    </ul>
+    <p>Each one then shows what the server recognised: title, year, episode
+      (<code>S01E04</code>) and poster, from the file name and Cinemeta. "Not this one?"
+      searches again, and nothing reaches the catalog before <b>Publish</b>, which files it
+      as <code>Title (Year)/Title (Year).mkv</code> or
+      <code>Show/Season 01/Show S01E04.mkv</code>. Uploads left unfinished are deleted
+      after two days.</p>
+    <p>If <code>ffprobe</code> (part of <a href="https://ffmpeg.org">FFmpeg</a>) is
+      installed, the server also shows the codecs and warns about what a browser can't
+      play: HEVC video, AC3 or DTS sound, or an MKV that Safari and iPhones won't open.
+      VLC plays them all.</p>
+    <p>On a title's page, editors can pick another Cinemeta title, fix the name and year by
+      hand (<b>Rename</b>), add a subtitle (<b>Subtitles</b>) or delete the file.</p>
+
+    <h2 id="watching">Watching</h2>
+    <ul>
+      <li>The server's movies and series show up under <b>On this server</b> on the home
+        page and play in the browser, or in VLC.</li>
+      <li><b>Continue watching</b> resumes where each account stopped, and shows the next
+        episode once you finish one.</li>
+      <li>When an episode ends, the player offers the next one with a 10-second countdown.
+        Films split into pieces (<code>CD1</code>, <code>CD2</code>) work the same way.</li>
+      <li>Films whose names say they are parts (<i>Dune: Part Two</i>) are grouped into one
+        row per collection, in order.</li>
+      <li>Subtitles next to a video, named after it (<code>Movie (2010).ro.srt</code>,
+        <code>Movie (2010).en.vtt</code>), play in the browser. Old Romanian SRT files in
+        Windows-1250 are read correctly.</li>
+      <li>Editors can <b>Share</b> a single movie or episode with someone who has no account.
+        The link plays only that file, with its subtitles, for 7 days, and can be withdrawn
+        on the <b>Accounts</b> page. Like invites, it only works inside the home network for
+        now.</li>
+    </ul>
+
+    <h2 id="libraries">Libraries and limits</h2>
+    <p>An administrator can make <b>Libraries</b>, say "Kids" or "Dan's movies", and give
+      each one to some accounts. Editors put a title into a library, with an age (7+, 12+,
+      15+, 18+), from the title's page; a whole series moves at once. Everyone sees a title
+      with no library; a library's titles are seen only by the accounts it was given to,
+      and by administrators.</p>
+    <p>Each account also has <b>Limits</b>: an age limit (titles with no age are hidden from
+      it, since nobody checked them), whether it may <b>Share</b> or <b>Download</b> files,
+      and a space quota for what it uploads or fetches.</p>
+
+    <h2 id="stremio">Your movies in Stremio</h2>
+    <p>The server also offers its own movies and series as a Stremio add-on, at
+      <code>/addon/manifest.json</code>, for Stremio and Noctura alike. Its settings live in
+      <code>server/noctura-server.toml</code>, in the data folder (on macOS,
+      <code>~/Library/Application Support/Noctura</code>).</p>
+    <pre class="terminal"><code>[addon]
+mode = "private"                  <span class="dim"># or "public"</span>
+stremio_links = true              <span class="dim"># private mode: allow personal Stremio links</span>
+public_url = "https://movies.example.com"   <span class="dim"># optional</span></code></pre>
+    <ul>
+      <li><b>Private</b> (the default): nothing answers without signing in. The Noctura app
+        signs in with the account's name and password. Stremio has no accounts, so each
+        person gets a personal link that can be revoked; set
+        <code>stremio_links = false</code> to allow only Noctura.</li>
+      <li><b>Public:</b> anyone with the link can browse and play, with no account. They see
+        only titles that are in no library.</li>
+    </ul>
+    <pre class="terminal"><code><span class="dim">$</span> cargo run --release -- addon-link alice     <span class="dim"># a new link replaces the old one</span>
+<span class="dim">$</span> cargo run --release -- addon-revoke alice</code></pre>
+    <p>At home, the link on port 8787 works as it is. To use it away from home, put an HTTPS
+      reverse proxy in front of the add-on port, which only listens on
+      <code>127.0.0.1:8788</code> and serves nothing but the add-on. With Caddy:</p>
+    <pre class="terminal"><code>movies.example.com {
+    reverse_proxy 127.0.0.1:8788
+}</code></pre>
+    <p class="note">Never point a proxy at port 8787: that port trusts every local
+      address.</p>
+
+    <h2 id="s3">S3 buckets</h2>
+    <p>Movies can live in a folder, in an S3-compatible bucket (AWS, Cloudflare R2,
+      Backblaze B2, MinIO), or both. Put this in <code>server/noctura-server.toml</code> and
+      <code>chmod 600</code> it:</p>
+    <pre class="terminal"><code>folder = "/srv/movies"            <span class="dim"># a folder, a bucket, or both</span>
+
+[s3]
+endpoint = "https://&lt;account&gt;.r2.cloudflarestorage.com"
+region = "auto"
+bucket = "movies"
+access_key = "…"                  <span class="dim"># never leaves the server</span>
+secret_key = "…"</code></pre>
+    <p>In private mode, files from the bucket are streamed through the server, so no S3 link
+      ever reaches a device. In public mode they redirect to a signed link that lasts six
+      hours. With a bucket and no folder, uploads go into the bucket in 64 MB parts, so
+      large movies work too; with both, uploads go to the folder.</p>
+
+    <h2 id="photos">Photos</h2>
+    <p>Every account, members too, can make photo <b>albums</b> under <b>Photos</b> and
+      upload JPEG, PNG, WebP, GIF, TIFF or BMP files, up to 80 MB each, within the account's
+      quota. The server keeps the original and makes a thumbnail and a screen-sized copy,
+      turned the right way up. The date and the camera come from the photo's EXIF, and the
+      album is sorted by date.</p>
+    <p>An album is private: only its owner sees it, administrators included, until the owner
+      shares it with other accounts or makes a link for people without an account (1, 7 or
+      30 days, with an optional password; it can be withdrawn). Photos stay in the server's
+      web page: Stremio has no photo gallery, and the Noctura app's gallery doesn't show
+      them yet.</p>
+
+    <h2 id="seeding">Seeding on BitTorrent</h2>
+    <p class="note">Off by default. When it is on, the server shares every film from the
+      folder that is in no library on the public BitTorrent network. Anyone with the magnet
+      link can download it, and other peers see the server's IP address. Only turn it on for
+      films you have the right to share.</p>
+    <pre class="terminal"><code>[seed]
+enabled = true
+port = 51413                      <span class="dim"># open this port in your router; no UPnP</span>
+trackers = []                     <span class="dim"># optional; the DHT is always on</span></code></pre>
+    <ul>
+      <li>The server makes a <code>.torrent</code> for each film once, and a new one when the
+        file changes. A film is seeded only when the file on disk is whole.</li>
+      <li>A title's page shows <b>Magnet</b> and <b>.torrent</b> links for seeded films, and
+        Stremio gets a second stream for them, so it can also download from other peers.</li>
+      <li>With <code>public_url</code> set, torrents and magnets also carry a web seed, so a
+        client can download from the server over HTTPS even with no peers. The Noctura app
+        uses it too.</li>
+      <li>Films in a bucket are seeded only with <code>s3_cache_gb = 50</code> (or any size)
+        under <code>[seed]</code>: the server copies them into a local cache, one at a time,
+        as long as they fit.</li>
+      <li>The setting is read at startup, so restart the server after you change it.</li>
+    </ul>
+
+    <p class="small">More detail, and the source code, in the
+      <a href="https://github.com/NocturaApp/noctura-server#readme">server's README</a>.</p>
+  </main>
+
+  <footer>
+    <a class="brand" href="index.html"><img src="img/icon.svg" alt="" width="24" height="24">Noctura</a>
+    <p>Free and open source, under the GPL-3.0-or-later license.</p>
+    <p>Noctura hosts no content. You are responsible for what you watch and share.</p>
+  </footer>
+</body>
+</html>
