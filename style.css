@@ -1,0 +1,70 @@
+/* Aceleași culori ca aplicația: noaptea albastru-cerneală și accentul coral. */
+:root {
+  --bg: #0b0f1a;
+  --surface: #151b2b;
+  --line: #2a3247;
+  --text: #ffffff;
+  --muted: #b8c0d4;
+  --accent: #ff7a59;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% -10%, #1c1430 0%, var(--bg) 60%) no-repeat, var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+.brand img { border-radius: 8px; }
+.link { color: var(--muted); }
+.link:hover { color: var(--text); }
+
+main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.hero { text-align: center; padding: 64px 0 48px; }
+.hero .icon { filter: drop-shadow(0 12px 40px rgba(255, 122, 89, 0.35)); }
+h1 { font-size: clamp(48px, 9vw, 88px); line-height: 1; margin: 24px 0 16px; letter-spacing: -0.02em; }
+.tagline { font-size: clamp(20px, 2.6vw, 26px); font-weight: 600; margin: 0 0 8px; }
+.platforms { color: var(--muted); margin: 0 0 32px; letter-spacing: 0.04em; }
+
+.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.button {
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-weight: 600;
+}
+.button:hover { border-color: var(--muted); }
+.button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+.shot { display: block; width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 32px;
+  padding: 72px 0;
+}
+.features h2 { font-size: 20px; margin: 0 0 8px; color: var(--accent); }
+.features p { margin: 0; color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.pair .shot { height: 100%; object-fit: cover; object-position: left top; }
+
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 72px 24px 48px; }
+footer p { margin: 4px 0; }
