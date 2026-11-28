@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Noctura</title>
-  <meta name="description" content="Stream anything, the moment you want it. For Windows, Linux and macOS.">
+  <title>Noctura · Stream anything, the moment you want it</title>
+  <meta name="description" content="Noctura finds movies and series and plays them while they download. Free and open source, for Windows, Linux and macOS.">
   <meta property="og:title" content="Noctura">
   <meta property="og:description" content="Stream anything, the moment you want it. For Windows, Linux and macOS.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/NocturaApp/noctura/main/docs/social.png">
+  <meta property="og:image" content="https://nocturaapp.github.io/img/social.png">
+  <meta property="og:url" content="https://nocturaapp.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.png">
   <link rel="stylesheet" href="style.css">
@@ -15,49 +16,151 @@
 <body>
   <header class="top">
     <a class="brand" href="#"><img src="img/icon.svg" alt="" width="32" height="32">Noctura</a>
-    <a class="link" href="https://github.com/NocturaApp/noctura">GitHub</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#server">Server</a>
+      <a href="#download">Download</a>
+      <a class="nav-github" href="https://github.com/NocturaApp/noctura">GitHub</a>
+    </nav>
   </header>
 
   <main>
     <section class="hero">
-      <img class="icon" src="img/icon.svg" alt="Noctura icon" width="128" height="128">
-      <h1>Noctura</h1>
-      <p class="tagline">Stream anything, the moment you want it.</p>
-      <p class="platforms">Windows · Linux · macOS</p>
+      <p class="eyebrow">Free and open source · Windows · Linux · macOS</p>
+      <h1>Stream anything,<br><span>the moment you want it.</span></h1>
+      <p class="lead">Noctura finds movies and series, starts them in seconds and plays them
+        while they download. A native app, with no browser inside.</p>
       <div class="buttons">
-        <a class="button primary" href="https://github.com/NocturaApp/noctura">Get it on GitHub</a>
-        <a class="button" href="https://github.com/NocturaApp/noctura-server">Noctura Server</a>
+        <a class="button primary" href="#download">Download</a>
+        <a class="button" href="https://github.com/NocturaApp/noctura">View on GitHub</a>
       </div>
     </section>
 
-    <img class="shot" src="img/home.jpg" alt="Noctura's Home screen">
+    <figure class="window hero-shot">
+      <img src="img/home.jpg" alt="Noctura's Home screen, with a featured title and Continue watching">
+    </figure>
 
-    <section class="features">
-      <div>
-        <h2>Starts in seconds</h2>
-        <p>Finds movies and series through Stremio add-ons and Internet Archive, and plays them while they download.</p>
+    <section class="facts">
+      <div><b>Seconds</b><span>from Play to the first frame</span></div>
+      <div><b>3 systems</b><span>Windows, Linux and macOS</span></div>
+      <div><b>Rust</b><span>native, built on GPUI and mpv</span></div>
+      <div><b>GPL-3.0</b><span>free, open source, no account</span></div>
+    </section>
+
+    <section id="features" class="row">
+      <div class="text">
+        <p class="eyebrow">Find it</p>
+        <h2>Every source in one window</h2>
+        <p>Noctura searches through Stremio add-ons and Internet Archive at once. Open a
+          title to see its story, rating and episodes, then pick the source you want or
+          let Noctura choose the fastest one.</p>
+        <ul>
+          <li>Movies and series, with seasons and episodes</li>
+          <li>Subtitles in your language, found on their own</li>
+          <li>Thousands of public-domain films from Internet Archive</li>
+        </ul>
       </div>
-      <div>
-        <h2>Private</h2>
-        <p>Your traffic stays on a VPN or SOCKS5 proxy, with a kill switch.</p>
+      <figure class="window">
+        <img src="img/details.jpg" alt="The details window for a title, with its sources"></figure>
+    </section>
+
+    <section id="privacy" class="row flip">
+      <div class="text">
+        <p class="eyebrow">Your connection</p>
+        <h2>Private, on your terms</h2>
+        <p>Bring your own VPN or SOCKS5 proxy and Noctura sends everything through it:
+          torrents, add-ons, subtitles and images. With a VPN, an optional kill switch
+          stops the torrents the moment it drops.</p>
+        <p class="note">Noctura doesn't provide a VPN or a proxy. It uses the one you
+          already have, and tells you plainly when you are not protected.</p>
       </div>
-      <div>
-        <h2>Yours</h2>
-        <p>Remembers where you stopped, has profiles and learns what you like.</p>
+      <figure class="window">
+        <img src="img/privacy.jpg" alt="Privacy settings: through a VPN, a SOCKS5 proxy or direct"></figure>
+    </section>
+
+    <section class="row">
+      <div class="text">
+        <p class="eyebrow">Beyond movies</p>
+        <h2>Photos from Internet Archive</h2>
+        <p>Browse old photo albums from Internet Archive in the same calm, dark
+          interface, and open any picture at full size.</p>
       </div>
-      <div>
-        <h2>At home</h2>
-        <p>Noctura Server brings your library to every browser in the house.</p>
+      <figure class="window">
+        <img src="img/photos.jpg" alt="Photo albums from Internet Archive"></figure>
+    </section>
+
+    <section class="grid">
+      <h2>Made to be lived in</h2>
+      <div class="cards">
+        <div class="card">
+          <svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+          <h3>Continue watching</h3>
+          <p>Every movie and episode resumes where you stopped.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 4.5 4"/></svg>
+          <h3>Profiles</h3>
+          <p>Switch who is watching with one click, with a Kids profile too.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>
+          <h3>Learns your taste</h3>
+          <p>Recommendations grow from what you actually watch.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
+          <h3>My List</h3>
+          <p>Save titles for later, in one place.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5l5 5 5-5"/><path d="M4 19h16"/></svg>
+          <h3>Downloads</h3>
+          <p>See what is downloading and stop it any time.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4m2 0h4"/></svg>
+          <h3>Subtitles</h3>
+          <p>One per language, picked for you; more are a click away.</p>
+        </div>
       </div>
     </section>
 
-    <div class="pair">
-      <img class="shot" src="img/details.jpg" alt="Details window">
-      <img class="shot" src="img/photos.jpg" alt="Photos from Internet Archive">
-    </div>
+    <section id="server" class="server">
+      <div class="text">
+        <p class="eyebrow">At home</p>
+        <h2>Noctura Server</h2>
+        <p>Your library on the phone, the TV or another laptop, in any browser. Each person
+          signs in with their own account and keeps their own history. It only answers
+          inside your home network.</p>
+        <p>Turn it on in Settings → Home server, or run it on its own on a computer that
+          stays on.</p>
+        <a class="button" href="https://github.com/NocturaApp/noctura-server">Noctura Server on GitHub</a>
+      </div>
+      <pre class="terminal"><code><span class="dim">$</span> noctura-server add-user ana   <span class="dim"># asks for a password</span>
+<span class="dim">$</span> noctura-server --port 8787
+<span class="dim"># then open</span> <span class="ok">http://&lt;this computer&gt;:8787</span>
+<span class="dim"># on the phone or the TV</span></code></pre>
+    </section>
+
+    <section id="download" class="download">
+      <h2>Get Noctura</h2>
+      <p class="lead">Free, for every computer at home.</p>
+      <div class="platforms">
+        <a class="platform" href="https://github.com/NocturaApp/noctura/releases/latest">
+          <b>Windows</b><span>10 and 11, 64-bit</span></a>
+        <a class="platform" href="https://github.com/NocturaApp/noctura/releases/latest">
+          <b>Linux</b><span>x86-64, needs libmpv</span></a>
+        <a class="platform" href="https://github.com/NocturaApp/noctura/releases/latest">
+          <b>macOS</b><span>Apple silicon</span></a>
+      </div>
+      <p class="small">Or build it yourself: <code>cargo run -p noctura</code>. See the
+        <a href="https://github.com/NocturaApp/noctura#build">README</a>.</p>
+    </section>
   </main>
 
   <footer>
+    <a class="brand" href="#"><img src="img/icon.svg" alt="" width="24" height="24">Noctura</a>
     <p>Free and open source, under the GPL-3.0-or-later license.</p>
     <p>Noctura hosts no content. You are responsible for what you watch and share.</p>
   </footer>
