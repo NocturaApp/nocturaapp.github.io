@@ -73,21 +73,8 @@ h1 span { color: var(--accent); }
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
 }
 .window img { display: block; width: 100%; }
-.hero-shot { box-shadow: 0 0 0 1px rgba(255, 122, 89, 0.15), 0 40px 140px var(--glow), 0 30px 80px rgba(0, 0, 0, 0.6); }
+.hero-shot { margin-bottom: 48px; box-shadow: 0 0 0 1px rgba(255, 122, 89, 0.15), 0 40px 140px var(--glow), 0 30px 80px rgba(0, 0, 0, 0.6); }
 
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1px;
-  margin: 72px 0 40px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--line);
-}
-.facts div { background: var(--bg); padding: 22px 24px; }
-.facts b { display: block; font-size: 22px; }
-.facts span { color: var(--muted); font-size: 15px; }
 
 /* Rânduri cu text și captură, alternând partea. */
 .row { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; padding: 72px 0; }
