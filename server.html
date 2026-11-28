@@ -46,11 +46,18 @@
 
     <h2 id="run">Run it</h2>
     <p>The simplest way is inside the Noctura app: <b>Settings → Home server</b>. To run it
-      on its own, on a computer that stays on, build it from source. There are no
-      ready-made downloads of the server yet.</p>
-    <pre class="terminal"><code><span class="dim">$</span> git clone https://github.com/NocturaApp/noctura-server
-<span class="dim">$</span> cd noctura-server
-<span class="dim">$</span> cargo run --release -- --port 8787</code></pre>
+      on its own, on a computer that stays on, download the program for your system from the
+      <a href="https://github.com/NocturaApp/noctura-server/releases/latest">latest release</a>:
+      Linux (x64, or ARM like a Raspberry Pi), macOS (Apple silicon) or Windows. Unpack it
+      and start it.</p>
+    <pre class="terminal"><code><span class="dim">$</span> tar -xzf noctura-server-linux-x64.tar.gz
+<span class="dim">$</span> cd noctura-server-linux-x64
+<span class="dim">$</span> ./noctura-server --port 8787</code></pre>
+    <p class="small">On Windows it's <code>noctura-server.exe</code>. The Mac program isn't
+      signed, so macOS blocks it the first time; run
+      <code>xattr -d com.apple.quarantine noctura-server</code> once. On Linux it needs
+      OpenSSL 3 (Debian 12, Ubuntu 22.04 or newer). To build it from source instead, use
+      <code>cargo run --release --</code> in place of <code>./noctura-server</code>.</p>
     <p>Then open <code>http://&lt;this computer's address&gt;:8787</code> on another device.
       A server with no accounts yet opens with a short setup in the browser: make the
       administrator account and choose where the movies live, a folder (created if
@@ -58,8 +65,8 @@
       exists, the setup is gone for good.</p>
     <p>You can also make accounts from the command line instead. The first account is
       the administrator.</p>
-    <pre class="terminal"><code><span class="dim">$</span> cargo run --release -- add-user alice          <span class="dim"># asks for a password</span>
-<span class="dim">$</span> cargo run --release -- add-user bob --role editor</code></pre>
+    <pre class="terminal"><code><span class="dim">$</span> ./noctura-server add-user alice          <span class="dim"># asks for a password</span>
+<span class="dim">$</span> ./noctura-server add-user bob --role editor</code></pre>
     <table>
       <tr><th>Option</th><th>What it does</th></tr>
       <tr><td><code>--port 8787</code></td><td>The port of the web page.</td></tr>
@@ -169,8 +176,8 @@ public_url = "https://movies.example.com"   <span class="dim"># optional</span><
       <li><b>Public:</b> anyone with the link can browse and play, with no account. They see
         only titles that are in no library.</li>
     </ul>
-    <pre class="terminal"><code><span class="dim">$</span> cargo run --release -- addon-link alice     <span class="dim"># a new link replaces the old one</span>
-<span class="dim">$</span> cargo run --release -- addon-revoke alice</code></pre>
+    <pre class="terminal"><code><span class="dim">$</span> ./noctura-server addon-link alice     <span class="dim"># a new link replaces the old one</span>
+<span class="dim">$</span> ./noctura-server addon-revoke alice</code></pre>
     <p>At home, the link on port 8787 works as it is. To use it away from home, put an HTTPS
       reverse proxy in front of the add-on port, which only listens on
       <code>127.0.0.1:8788</code> and serves nothing but the add-on. With Caddy:</p>
