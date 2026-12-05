@@ -18,6 +18,7 @@
     <a class="brand" href="#"><img src="img/icon.svg" alt="" width="32" height="32">Noctura</a>
     <nav>
       <a href="#features">Features</a>
+      <a href="#android">Android</a>
       <a href="#privacy">Privacy</a>
       <a href="#compare">vs Stremio</a>
       <a href="#server">Server</a>
@@ -39,10 +40,14 @@
       </div>
     </section>
 
-    <figure class="window hero-shot">
-      <img src="img/home.jpg" alt="Noctura's Home screen, with a featured title and Continue watching">
-    </figure>
-
+    <div class="stage">
+      <figure class="window hero-shot">
+        <img src="img/home.jpg" alt="Noctura's Home screen, with a featured title and Continue watching">
+      </figure>
+      <figure class="phone stage-phone">
+        <img src="img/android.jpg" alt="Noctura for Android: the page of Nosferatu, with Play and Other source">
+      </figure>
+    </div>
 
     <section id="features" class="row">
       <div class="text">
@@ -61,7 +66,36 @@
         <img src="img/details.jpg" alt="The details window for a title, with its sources"></figure>
     </section>
 
-    <section id="privacy" class="row flip">
+    <figure class="frame">
+      <img src="img/nosferatu.jpg" alt="">
+      <figcaption>
+        <b>Press Play. It starts.</b>
+        <span>Noctura plays the film while it downloads, from the fastest source it finds.</span>
+      </figcaption>
+    </figure>
+
+    <section id="android" class="row flip android">
+      <div class="text">
+        <p class="eyebrow">Android</p>
+        <h2>Noctura in your pocket</h2>
+        <p>The same look as on the computer, made for a phone: Home, Movies and Series
+          from your add-ons, search, My List and Continue watching.</p>
+        <ul>
+          <li>Profiles, PIN and progress shared with the computer through Noctura Server</li>
+          <li>Subtitles in your language from OpenSubtitles, audio tracks and the next episode</li>
+          <li>A warning before a film when no VPN is on, or torrents through your own SOCKS5 proxy</li>
+          <li>Updates itself, with an optional channel for test versions</li>
+        </ul>
+        <div class="buttons start">
+          <a class="button primary" href="https://github.com/NocturaApp/noctura-android/releases/latest/download/noctura-android.apk">Download the APK</a>
+          <a class="button" href="https://github.com/NocturaApp/noctura-android">On GitHub</a>
+        </div>
+      </div>
+      <figure class="phone">
+        <img src="img/android-profiles.jpg" alt="Noctura for Android: Who's watching?, with one profile locked by a PIN"></figure>
+    </section>
+
+    <section id="privacy" class="row">
       <div class="text">
         <p class="eyebrow">Your connection</p>
         <h2>Private, on your terms</h2>
@@ -75,7 +109,7 @@
         <img src="img/privacy.jpg" alt="Privacy settings: through a VPN, a SOCKS5 proxy or direct"></figure>
     </section>
 
-    <section class="row">
+    <section class="row flip">
       <div class="text">
         <p class="eyebrow">Photos</p>
         <h2>A photo gallery, built in</h2>
@@ -233,7 +267,9 @@
       <p class="small">Noctura keeps itself up to date: when a new version is out, one click
         on Update replaces the app (the macOS app, the Windows folder and the AppImage).</p>
       <p class="small">On Android, open the downloaded APK and allow installing from your
-        browser; a newer APK installs over the old one and keeps your settings.</p>
+        browser. After that Noctura tells you about a new version and installs it over the
+        old one, keeping your settings. Want builds before they become a release? Turn on
+        Get test versions in Settings → Updates.</p>
       <p class="small">Looking for the .deb or the tar.gz? They are on the
         <a href="https://github.com/NocturaApp/noctura/releases/latest">release page</a>.</p>
       <p class="small">Or build it yourself: <code>cargo run -p noctura</code>. See the
